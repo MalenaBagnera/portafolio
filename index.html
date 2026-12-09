@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Portafolio · Malena Bagnera</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#e6e3de;
+  --card:#dedad4;
+  --ink:#1d1b1a;
+  --pink:#cf8f98;
+  --mute:#6d6864;
+  --line:rgba(29,27,26,.18);
+  box-sizing:border-box;
+  color-scheme:light;
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#1b1918;
+    --card:#252221;
+    --ink:#ece8e3;
+    --pink:#d9a0a8;
+    --mute:#a09a95;
+    --line:rgba(236,232,227,.2);
+    color-scheme:dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:#1b1918;
+  --card:#252221;
+  --ink:#ece8e3;
+  --pink:#d9a0a8;
+  --mute:#a09a95;
+  --line:rgba(236,232,227,.2);
+  color-scheme:dark;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:5rem;
+}
+
+body {
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Jost',system-ui,sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.disp {
+  font-family:'Abril Fatface',Georgia,serif;
+  font-weight:400;
+  color:var(--pink);
+  line-height:.9;
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+}
+
+.sm {
+  font-size:.78rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  font-weight:400;
+}
+
+nav {
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:20;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.1rem 5vw;
+  gap:1rem;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);
+  backdrop-filter:blur(10px);
+}
+
+nav div {
+  display:flex;
+  gap:1.6rem;
+  flex-wrap:wrap;
+}
+
+nav a:hover {
+  color:var(--pink);
+}
+
+section {
+  padding:6rem 5vw;
+}
+
+/* PORTADA */
+
+.hero {
+  min-height:92vh;
+  position:relative;
+  display:block;
+  padding:0 5vw;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.hero h1 {
+  font-size:clamp(4rem,16.5vw,15rem);
+  position:absolute;
+  left:1vw;
+  top:29%;
+  z-index:1;
+  white-space:nowrap;
+  line-height:.82;
+  letter-spacing:-.035em;
+}
+
+.hero .photo {
+  position:absolute;
+  left:53%;
+  bottom:3.8rem;
+  transform:translateX(-50%);
+  width:min(34vw,420px);
+  min-width:220px;
+  z-index:2;
+  aspect-ratio:3/4;
+}
+
+.hero .photo img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+}
+
+.hero .name {
+  position:absolute;
+  left:53%;
+  bottom:1rem;
+  transform:translateX(-50%);
+  z-index:3;
+  white-space:nowrap;
+  font-size:1.4rem !important;
+  letter-spacing:.25em !important;
+}
+
+.hero .l {
+  position:absolute;
+  left:5vw;
+  top:59%;
+  z-index:3;
+  text-align:left;
+  line-height:1.7;
+}
+
+.ph {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* BLANCO Y NEGRO SOLO EN PORTADA Y SOBRE MÍ */
+
+.hero .ph,
+.about .ph {
+  filter:grayscale(1) contrast(1.05);
+}
+
+/* SOBRE MÍ */
+
+.about {
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:4vw;
+  align-items:center;
+}
+
+.about h2 {
+  font-size:clamp(4rem,13vw,11rem);
+}
+
+.about p {
+  max-width:46ch;
+  line-height:1.9;
+  margin-top:1.5rem;
+}
+
+.about .ph {
+  aspect-ratio:3/4;
+  border-radius:2px;
+}
+
+/* MEDIDAS */
+
+.data {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4vw;
+  align-items:center;
+}
+
+.data h2 {
+  font-size:clamp(3rem,8vw,7rem);
+  grid-column:1/-1;
+}
+
+.data dl {
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:.9rem 2rem;
+  max-width:380px;
+}
+
+.data dt {
+  letter-spacing:.22em;
+  font-size:.8rem;
+  text-transform:uppercase;
+  color:var(--mute);
+}
+
+.data dd {
+  font-weight:500;
+  border-bottom:1px solid var(--line);
+  padding-bottom:.5rem;
+}
+
+.tape {
+  width:100%;
+  max-width:460px;
+  justify-self:end;
+  color:var(--ink);
+}
+
+/* GALERÍA */
+
+.head {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:1rem;
+  margin-bottom:3rem;
+  flex-wrap:wrap;
+}
+
+.head h2 {
+  font-size:clamp(3rem,9vw,8rem);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1.5rem;
+  align-items:start;
+}
+
+.grid figure:nth-child(even) {
+  margin-top:3rem;
+}
+
+figure {
+  position:relative;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;
+  cursor:pointer;
+  background:var(--card);
+  min-width:0;
+}
+
+figure .ph {
+  aspect-ratio:3/4;
+  filter:none;
+}
+
+figure:hover {
+  transform:translateY(-14px) scale(1.02);
+  box-shadow:0 30px 50px -20px rgba(0,0,0,.45);
+  z-index:2;
+}
+
+figure:hover .ph {
+  filter:none;
+}
+
+.ph {
+  transition:filter .5s;
+}
+
+figcaption {
+  position:absolute;
+  left:.8rem;
+  bottom:.8rem;
+  color:#fff;
+  mix-blend-mode:difference;
+}
+
+/* PASARELA */
+
+.ctrl {
+  display:flex;
+  gap:.6rem;
+}
+
+.ctrl button {
+  width:3rem;
+  height:3rem;
+  border-radius:50%;
+  border:1px solid var(--ink);
+  background:none;
+  color:var(--ink);
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.ctrl button:hover {
+  background:var(--pink);
+  border-color:var(--pink);
+  color:#fff;
+}
+
+.track {
+  display:flex;
+  gap:1.5rem;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:1rem 5vw 2.5rem;
+  margin:0 -5vw;
+  scrollbar-width:none;
+  cursor:grab;
+  -webkit-overflow-scrolling:touch;
+}
+
+.track::-webkit-scrollbar {
+  display:none;
+}
+
+.track.drag {
+  cursor:grabbing;
+  scroll-snap-type:none;
+}
+
+.track figure {
+  flex:0 0 clamp(230px,26vw,340px);
+  scroll-snap-align:start;
+}
+
+.track figure .ph {
+  aspect-ratio:2/3;
+  pointer-events:none;
+  filter:none;
+}
+
+.bar {
+  height:2px;
+  background:var(--line);
+  margin-top:.5rem;
+}
+
+.bar i {
+  display:block;
+  height:100%;
+  width:20%;
+  background:var(--pink);
+  transition:width .15s;
+}
+
+/* CONTACTO */
+
+.contact {
+  text-align:center;
+}
+
+.contact h2 {
+  font-size:clamp(4rem,16vw,14rem);
+}
+
+.contact .links {
+  display:flex;
+  justify-content:center;
+  gap:2rem;
+  flex-wrap:wrap;
+  margin-top:2.5rem;
+}
+
+.contact .links a {
+  border-bottom:1px solid var(--ink);
+  padding-bottom:.3rem;
+  transition:.25s;
+  overflow-wrap:anywhere;
+}
+
+.contact .links a:hover {
+  color:var(--pink);
+  border-color:var(--pink);
+}
+
+footer {
+  padding:2rem 5vw;
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  color:var(--mute);
+  border-top:1px solid var(--line);
+}
+
+/* ANIMACIONES */
+
+.rv {
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .9s,transform .9s;
+}
+
+.rv.on {
+  opacity:1;
+  transform:none;
+}
+
+/* AMPLIAR FOTOS */
+
+#lb {
+  position:fixed;
+  inset:0;
+  background:rgba(10,9,9,.92);
+  display:none;
+  place-items:center;
+  z-index:50;
+  cursor:zoom-out;
+  padding:1rem;
+}
+
+#lb.open {
+  display:grid;
+}
+
+#lb img {
+  max-height:90vh;
+  max-width:90vw;
+  object-fit:contain;
+}
+
+/* TABLETS */
+
+@media(max-width:900px) {
+
+  nav {
+    align-items:flex-start;
+  }
+
+  nav div {
+    gap:1rem;
+  }
+
+  .about,
+  .data {
+    grid-template-columns:1fr;
+  }
+
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .tape {
+    justify-self:start;
+  }
+}
+
+/* CELULARES */
+
+@media(max-width:600px) {
+
+  nav {
+    position:relative;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:1rem;
+    padding:1rem 5vw;
+  }
+
+  nav div {
+    justify-content:flex-start;
+    gap:.7rem 1rem;
+    font-size:.65rem;
+    letter-spacing:.12em;
+  }
+
+  nav > a {
+    font-size:.72rem;
+  }
+
+  section {
+    padding:4rem 5vw;
+  }
+
+  .hero {
+    min-height:740px;
+    min-height:85svh;
+  }
+
+  .hero h1 {
+    left:4vw;
+    top:24%;
+    font-size:17vw;
+    white-space:normal;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+
+  .hero .photo {
+    left:58%;
+    width:67vw;
+    min-width:0;
+    bottom:3.7rem;
+  }
+
+  .hero .name {
+    left:58%;
+    bottom:1rem;
+    font-size:1rem !important;
+    letter-spacing:.17em !important;
+  }
+
+  .hero .l {
+    left:5vw;
+    top:58%;
+    font-size:.65rem;
+    letter-spacing:.14em;
+  }
+
+  .about h2 {
+    font-size:clamp(4rem,19vw,7rem);
+  }
+
+  .about p {
+    font-size:.96rem;
+  }
+
+  .data h2 {
+    font-size:clamp(2.8rem,12vw,5rem);
+  }
+
+  .data dl {
+    gap:.8rem 1.2rem;
+    width:100%;
+  }
+
+  .data dt {
+    font-size:.7rem;
+    letter-spacing:.14em;
+  }
+
+  .head {
+    margin-bottom:2rem;
+  }
+
+  .head h2 {
+    font-size:clamp(3rem,14vw,5rem);
+  }
+
+  .head > p {
+    font-size:.62rem;
+    letter-spacing:.12em;
+  }
+
+  .grid {
+    gap:.8rem;
+  }
+
+  .grid figure:nth-child(even) {
+    margin-top:1.5rem;
+  }
+
+  .track {
+    gap:1rem;
+  }
+
+  .track figure {
+    flex-basis:75vw;
+  }
+
+  .contact h2 {
+    font-size:clamp(3.6rem,16vw,7rem);
+  }
+
+  .contact .links {
+    flex-direction:column;
+    align-items:center;
+    gap:1.4rem;
+    font-size:.68rem;
+  }
+
+  footer {
+    font-size:.62rem;
+    letter-spacing:.12em;
+  }
+}
+
+@media(max-width:360px) {
+
+  .hero h1 {
+    font-size:16vw;
+  }
+
+  .hero .photo {
+    left:61%;
+    width:70vw;
+  }
+
+  .hero .name {
+    left:61%;
+    font-size:.88rem !important;
+  }
+
+  .grid {
+    gap:.55rem;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+
+  .rv {
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="sm" href="#inicio">Malena Bagnera</a>
+  <div class="sm">
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#medidas">Medidas</a>
+    <a href="#editorial">Estudio</a>
+    <a href="#pasarela">Pasarela</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<!-- PORTADA -->
+
+<section class="hero" id="inicio">
+
+  <h1 class="disp">Portafolio</h1>
+
+  <div class="photo">
+    <img class="ph" data-ph="Portada" alt="Foto de portada">
+  </div>
+
+  <p class="sm l">Portafolio de<br>modelaje</p>
+
+  <p class="sm name">Malena Bagnera</p>
+
+</section>
+
+<!-- SOBRE MÍ -->
+
+<section class="about rv" id="sobre-mi">
+
+  <div>
+    <h2 class="disp">Hola</h2>
+
+    <p class="sm" style="margin-top:1.2rem;font-size:1rem">
+      Soy Malena Bagnera
+    </p>
+
+    <p>
+      Soy modelo en formación y actualmente me encuentro en una etapa de crecimiento y aprendizaje dentro del mundo del modelaje.
+    </p>
+
+    <p>
+      Me considero una persona responsable, puntual y comprometida. Me gusta aprender, asumir nuevos desafíos y adaptarme a las necesidades de cada proyecto, siempre con predisposición y entusiasmo.
+    </p>
+
+    <p>
+      Estoy en búsqueda de nuevas experiencias y oportunidades que me permitan seguir creciendo, adquirir conocimientos y desarrollarme profesionalmente en el mundo de la moda.
+    </p>
+  </div>
+
+  <div>
+    <img class="ph" data-ph="Retrato" alt="Retrato">
+  </div>
+
+</section>
+
+<!-- MEDIDAS -->
+
+<section class="data rv" id="medidas">
+
+  <h2 class="disp">Medidas y datos</h2>
+
+  <dl>
+    <dt>Altura</dt><dd>1,76 m</dd>
+    <dt>Busto</dt><dd>90 cm</dd>
+    <dt>Cintura</dt><dd>67 cm</dd>
+    <dt>Cadera</dt><dd>96 cm</dd>
+    <dt>Talle</dt><dd>S/M</dd>
+    <dt>Calzado</dt><dd>38</dd>
+    <dt>Ojos</dt><dd>Marrones</dd>
+    <dt>Cabello</dt><dd>Castaño oscuro</dd>
+    
+  </dl>
+
+  <svg class="tape" viewBox="0 0 400 140" fill="none" stroke="currentColor" aria-hidden="true">
+    <rect x="10" y="40" width="380" height="60" rx="4" stroke-width="1.5" transform="rotate(-6 200 70)"/>
+    <g stroke-width="1.2" transform="rotate(-6 200 70)">
+      <path d="M30 40v14M50 40v22M70 40v14M90 40v22M110 40v14M130 40v22M150 40v14M170 40v22M190 40v14M210 40v22M230 40v14M250 40v22M270 40v14M290 40v22M310 40v14M330 40v22M350 40v14M370 40v22"/>
+    </g>
+  </svg>
+
+</section>
+
+<!-- ESTUDIO -->
+
+<section id="editorial">
+
+  <div class="head rv">
+    <h2 class="disp">Estudio</h2>
+    <p class="sm">Pasá el mouse · clic para ampliar</p>
+  </div>
+
+  <div class="grid rv" data-set="ed"></div>
+
+</section>
+
+<!-- PASARELA -->
+
+<section id="pasarela">
+
+  <div class="head rv">
+
+    <h2 class="disp">Pasarela</h2>
+
+    <div class="ctrl">
+      <button id="prev" aria-label="Anterior">←</button>
+      <button id="next" aria-label="Siguiente">→</button>
+    </div>
+
+  </div>
+
+  <div class="track" id="track" data-set="pa"></div>
+
+  <div class="bar">
+    <i id="prog"></i>
+  </div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contact rv" id="contacto">
+
+  <h2 class="disp">Contacto</h2>
+
+  <div class="links sm">
+
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=malenabagnera08@gmail.com" target="_blank" rel="noopener noreferrer">
+      malenabagnera08@gmail.com
+    </a>
+
+    <a href="https://www.instagram.com/malebagnera" target="_blank" rel="noopener noreferrer">
+      @malebagnera
+    </a>
+
+    <a href="https://wa.me/5492216713715" target="_blank" rel="noopener noreferrer">
+      +54 9 221 671 3715
+    </a>
+
+  </div>
+
+</section>
+
+<footer class="sm">
+  <span>© 2026 Malena</span>
+  <a href="#inicio">Volver arriba ↑</a>
+</footer>
+
+<div id="lb">
+  <img alt="Fotografía ampliada">
+</div>
+
+<script>
+
+/* CONFIGURACIÓN DE FOTOS */
+
+const FOTOS = {
+
+  portada:"img/sujeto.png",
+
+  retrato:"img/yo.jpeg",
+
+  editorial:[
+    "img/produ.jpeg",
+    "img/produ1.jpeg",
+    "img/produ2.jpeg",
+    "img/produ3.jpeg",
+    "img/produ4.jpeg",
+    "img/produ5.jpeg"
+  ],
+
+  pasarela:[
+    "img/pasa1.jpeg",
+    "img/pasa2.jpeg",
+    "img/pasa3.jpeg",
+    "img/pasa4.jpeg",
+    null,
+    null
+  ]
+
+};
+
+const tones = ['#bdb8b2','#a9a49e','#cfcac4','#98938d'];
+
+function ph(label,i) {
+
+  const t=tones[i%4];
+
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+    <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="${t}"/>
+    <stop offset="1" stop-color="#6f6a65"/>
+    </linearGradient>
+    </defs>
+    <rect width="300" height="400" fill="url(#g)"/>
+    <circle cx="150" cy="140" r="52" fill="#ffffff" fill-opacity=".35"/>
+    <path d="M45 400c0-90 45-140 105-140s105 50 105 140z" fill="#ffffff" fill-opacity=".35"/>
+    <text x="150" y="375" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#fff">${label.toUpperCase()}</text>
+    </svg>`
+  );
+
+}
+
+function setImg(el,src,label,i) {
+  el.src=src||ph(label,i);
+}
+
+const single = {
+  Portada:FOTOS.portada,
+  Retrato:FOTOS.retrato
+};
+
+document.querySelectorAll('img[data-ph]').forEach((el,i)=>{
+  setImg(el,single[el.dataset.ph],el.dataset.ph,i);
+});
+
+/* CONSTRUIR GALERÍAS */
+
+function build(box,list,label,cap) {
+
+  list.forEach((s,i)=>{
+
+    const f=document.createElement('figure');
+    const im=document.createElement('img');
+
+    im.className='ph';
+    im.alt=label+' '+(i+1);
+    im.loading='lazy';
+
+    setImg(im,s,label+' '+(i+1),i);
+
+    f.append(im);
+
+    if(cap) {
+      const c=document.createElement('figcaption');
+      c.className='sm';
+      c.textContent=String(i+1).padStart(2,'0');
+      f.append(c);
+    }
+
+    box.append(f);
+
+  });
+
+}
+
+build(document.querySelector('[data-set=ed]'),FOTOS.editorial,'Estudio',true);
+
+build(document.querySelector('[data-set=pa]'),FOTOS.pasarela,'Pasarela',true);
+
+/* AMPLIAR FOTOS */
+
+const lb=document.getElementById('lb');
+const lbi=lb.querySelector('img');
+
+let moved=false;
+let down=false;
+let sx=0;
+let sl=0;
+
+document.addEventListener('click',e=>{
+
+  const f=e.target.closest('figure');
+
+  if(f&&!moved) {
+    lbi.src=f.querySelector('img').src;
+    lb.classList.add('open');
+  }
+
+  else if(e.target.closest('#lb')) {
+    lb.classList.remove('open');
+  }
+
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') lb.classList.remove('open');
+});
+
+/* CARRUSEL */
+
+const tr=document.getElementById('track');
+const prog=document.getElementById('prog');
+
+const step=()=>{
+  const first=tr.querySelector('figure');
+  return first ? first.offsetWidth+24 : 260;
+};
+
+document.getElementById('prev').onclick=()=>{
+  tr.scrollBy({left:-step(),behavior:'smooth'});
+};
+
+document.getElementById('next').onclick=()=>{
+  tr.scrollBy({left:step(),behavior:'smooth'});
+};
+
+tr.addEventListener('pointerdown',e=>{
+
+  if(e.pointerType!=='mouse') return;
+
+  down=true;
+  moved=false;
+  sx=e.clientX;
+  sl=tr.scrollLeft;
+
+});
+
+window.addEventListener('pointermove',e=>{
+
+  if(!down) return;
+
+  const d=e.clientX-sx;
+
+  if(Math.abs(d)>5) {
+    moved=true;
+    tr.classList.add('drag');
+  }
+
+  tr.scrollLeft=sl-d;
+
+});
+
+window.addEventListener('pointerup',()=>{
+
+  if(!down) return;
+
+  down=false;
+  tr.classList.remove('drag');
+
+  setTimeout(()=>moved=false,0);
+
+});
+
+tr.addEventListener('scroll',()=>{
+
+  const m=tr.scrollWidth-tr.clientWidth;
+
+  prog.style.width=(m ? Math.max(20,20+80*tr.scrollLeft/m) : 100)+'%';
+
+});
+
+/* APARICIÓN AL DESPLAZARSE */
+
+if('IntersectionObserver' in window) {
+
+  const io=new IntersectionObserver(es=>{
+
+    es.forEach(e=>{
+
+      if(e.isIntersecting) {
+        e.target.classList.add('on');
+        io.unobserve(e.target);
+      }
+
+    });
+
+  },{threshold:.12});
+
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+} else {
+
+  document.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
+
+}
+
+</script>
+
+</body>
+</html>
